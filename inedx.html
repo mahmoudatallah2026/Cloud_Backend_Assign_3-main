@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهامي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <span class="eyebrow">منظم يومي</span>
+        <h1>مهامي</h1>
+      </div>
+      <section class="progress">
+        <b id="progress-percent">0%</b>
+        <span>نسبة الإنجاز</span>
+        <div><i id="progress-fill"></i></div>
+      </section>
+    </header>
+
+    <section class="layout">
+      <form class="card form" id="task-form">
+        <h2 id="sheet-title">إضافة مهمة</h2>
+        <input id="task-input" class="input" type="text" placeholder="عنوان المهمة">
+        <input id="subtitle-input" class="input" type="text" placeholder="ملاحظة قصيرة">
+        <div class="grid">
+          <label>الأولوية
+            <select id="priority-select" class="input">
+              <option value="1">منخفضة</option>
+              <option value="2" selected>متوسطة</option>
+              <option value="3">قصوى</option>
+            </select>
+          </label>
+          <label>التاريخ <input id="due-date-input" class="input" type="date" lang="en"></label>
+          <label>من <input id="start-time-input" class="input" type="time" lang="en"></label>
+          <label>إلى <input id="end-time-input" class="input" type="time" lang="en"></label>
+        </div>
+        <button   type="submit" id="submit-btn" class="save-btn"><i class="fas fa-check"></i><span>حفظ</span></button>
+        <p id="message" class="message"></p>
+      </form>
+
+      <section class="card list">
+        <div class="tools">
+          <label class="search"><i class="fas fa-search"></i><input id="search-input" type="text" placeholder="بحث"></label>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="active">النشطة</button>
+            <button class="filter-btn" data-filter="completed">المكتملة</button>
+          </div>
+        </div>
+        <div id="tasks-container" class="tasks"></div>
+        <button id="clear-completed" class="clear">مسح المكتملة</button>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="app-v3.js"></script>
+</body>
+</html>
